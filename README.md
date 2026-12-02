@@ -18,11 +18,11 @@ $$
 R_{\mathrm{input}}(i,j)=\rho(x_i,x_j),
 \qquad
 R_{\mathrm{output}}(i,j)=
-\underset{r,s}{\operatorname{mean}}\;\rho(y_{i,r},y_{j,s}),
+\frac{1}{|V_{ij}|}\sum_{(r,s)\in V_{ij}}\rho(y_{i,r},y_{j,s}),
 \qquad i<j.
 $$
 
-The output mean uses all defined correlations across combinations of repetitions $r$ and $s$. Comparing the two values gives the pairwise decorrelation:
+Here $V_{ij}$ contains the repetition pairs $(r,s)$ with a defined correlation. If $V_{ij}$ is empty, the output mean is undefined. Comparing the two values gives the pairwise decorrelation:
 
 $$
 D(i,j)=R_{\mathrm{input}}(i,j)-R_{\mathrm{output}}(i,j).
